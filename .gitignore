@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+*.spec
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Excel temporary / lock files
+~$*.xlsx
+~$*.xls
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Output data (do not commit processed Excel files)
+*.xlsx
+*.xls
