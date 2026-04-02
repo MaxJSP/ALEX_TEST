@@ -219,6 +219,15 @@ def compare_csvs(file1_path, file2_path, key_columns=None, output_dir=None):
     return results
 
 
+# ==================== CONFIGURATION ====================
+# Set your file paths here if you don't want to use command-line arguments
+FILE1_PATH = "src/data/2_enriched/your_file1.csv"  # Replace with your first file path
+FILE2_PATH = "src/data/3_kpis/your_file2.csv"      # Replace with your second file path
+KEY_COLUMNS = None  # Example: ["Position ID", "Date"] or None for full row comparison
+OUTPUT_DIR = None   # Example: "./differences" or None to not save files
+# ========================================================
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Compare two CSV files and report differences.',
@@ -236,18 +245,22 @@ Examples:
   
   # Combination
   python csv_compare.py file1.csv file2.csv --keys id --output ./diffs
+  
+  # Or just edit the paths at the top of the script and run it directly
         """
     )
     
-    parser.add_argument('file1', help='Path to first CSV file')
-    parser.add_argument('file2', help='Path to second CSV file')
+    parser.add_argument('file1', nargs='?', default=FILE1_PATH, help='Path to first CSV file')
+    parser.add_argument('file2', nargs='?', default=FILE2_PATH, help='Path to second CSV file')
     parser.add_argument(
         '--keys', '-k',
         nargs='+',
+        default=KEY_COLUMNS,
         help='Column names to use as unique identifiers (e.g., --keys id date)'
     )
     parser.add_argument(
         '--output', '-o',
+        default=OUTPUT_DIR,
         help='Directory to save difference reports'
     )
     
